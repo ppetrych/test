@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Cases Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .quiz-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .question {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .answers {
+            margin-bottom: 20px;
+        }
+        .answers button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .answers button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+        .love-message {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-top: 50px;
+            text-align: center;
+        }
+        .by-message {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>U.S. Court Cases Quiz</h1>
+    <div id="question-container">
+        <!-- Questions will be injected here dynamically -->
+    </div>
+    <div class="result" id="result"></div>
+</div>
+
+<!-- These elements will appear below the quiz form -->
+<div class="love-message">
+    Я ТЕБЕ КОХАЮ ДІАНЧИК ❤️❤️❤️
+</div>
+<div class="by-message">
+    by: Petrych
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Aký bol výsledok prípadu Baker v. Carr (1962)?",
+            options: ["Preporúčanie na nové voľby.", "Rozhodnutie, že federálne súdy môžu zasahovať do redistriktovania.", "Ochrana súkromia.", "Rozhodnutie proti segregácii."],
+            correctAnswer: 1
+        },
+        {
+            question: "Čo riešil prípad Bowers v. Hardwick (1986)?",
+            options: ["Vzťahy medzi manželmi.", "Ústavnosť zákona kriminalizujúceho sodomiu.", "Ochrana práva na slobodu prejavu.", "Rozdelenie volebných obvodov."],
+            correctAnswer: 1
+        },
+        {
+            question: "Aký bol výsledok prípadu Brown v. Board of Education of Topeka (1954)?",
+            options: ["Odsúdenie rasovej segregácie vo verejných školách.", "Legalizácia segregácie na základe „oddelení, ale rovnocenných“.", "Zrušenie „line-item veto“ prezidenta.", "Povolenie na štátne práva vo voľbách."],
+            correctAnswer: 0
+        },
+        // More questions can be added here
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function loadQuestion() {
+        const questionContainer = document.getElementById("question-container");
+        const resultContainer = document.getElementById("result");
+
+        // Reset result
+        resultContainer.innerHTML = "";
+
+        const currentQuestion = questions[currentQuestionIndex];
+
+        questionContainer.innerHTML = `
+            <div class="question">${currentQuestion.question}</div>
+            <div class="answers">
+                ${currentQuestion.options.map((option, index) => `
+                    <button onclick="checkAnswer(${index})">${option}</button>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function checkAnswer(selectedIndex) {
+        const resultContainer = document.getElementById("result");
+
+        const currentQuestion = questions[currentQuestionIndex];
+        if (selectedIndex === currentQuestion.correctAnswer) {
+            resultContainer.innerHTML = "<p class='correct'>Correct!</p>";
+        } else {
+            resultContainer.innerHTML = `<p class='incorrect'>Incorrect! The correct answer is: ${currentQuestion.options[currentQuestion.correctAnswer]}</p>`;
+        }
+
+        // Move to the next question after a short delay
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                resultContainer.innerHTML += "<p>Quiz Finished!</p>";
+            }
+        }, 2000);
+    }
+
+    // Initialize the quiz
+    loadQuestion();
+</script>
+
+</body>
+</html>
